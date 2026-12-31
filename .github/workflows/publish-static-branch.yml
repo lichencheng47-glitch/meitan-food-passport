@@ -1,0 +1,42 @@
+name: Publish static-site branch for Maoziyun
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'meitan-site.zip'
+      - '.github/workflows/publish-static-branch.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-static-site
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract site files
+        run: |
+          rm -rf .static-build
+          mkdir .static-build
+          unzip -q meitan-site.zip -d .static-build
+          touch .static-build/.nojekyll
+
+      - name: Push static-site branch
+        working-directory: .static-build
+        run: |
+          git init -b static-site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish site from ${GITHUB_SHA::7}"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/static-site
+        env:
+          GH_TOKEN: ${{ github.token }}
