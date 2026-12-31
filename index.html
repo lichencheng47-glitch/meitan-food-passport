@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>回湄潭吃什么 · 寒假廿四味打卡图鉴</title>
+  <meta name="description" content="回湄潭过寒假，把想念的 24 种味道一家家吃过去。带门头、地址、觅食地图与盖章护照的私人打卡图鉴。">
+  <meta name="theme-color" content="#1f3d31">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="湄潭廿四味">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="desk-bg" aria-hidden="true">
+    <div class="desk-bg__grain"></div>
+    <div class="desk-bg__vertical desk-bg__vertical--left">回湄潭吃什么</div>
+    <div class="desk-bg__vertical desk-bg__vertical--right">寒假廿四味图鉴</div>
+    <div class="desk-bg__seal">湄</div>
+    <div class="desk-bg__note">茶乡 · 老街 · 河边夜宵<br>一份私人寒假吃饭清单</div>
+  </div>
+
+  <div class="app" id="app">
+    <header class="topbar" id="topbar">
+      <button class="brand" type="button" data-tab="atlas" aria-label="回到图鉴首页">
+        <span class="brand__seal" aria-hidden="true">湄</span>
+        <span class="brand__text">
+          <strong>湄潭 · 廿四味</strong>
+          <small>寒假回家吃饭图鉴</small>
+        </span>
+      </button>
+      <div class="topbar__right">
+        <button class="count-pill" type="button" data-tab="passport" aria-label="查看打卡护照进度">
+          <span class="count-pill__dot" aria-hidden="true"></span>
+          <span>已吃 <b id="topDone">0</b><i>/24</i></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+      <!-- 图鉴 -->
+      <section class="view is-active" id="view-atlas" data-view="atlas" aria-label="美食图鉴">
+        <div id="atlasHero"></div>
+        <div class="atlas-tools" id="atlasTools">
+          <label class="searchbox" for="searchInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="searchInput" type="search" placeholder="搜菜名、店名或街区…" autocomplete="off" enterkeyhint="search">
+            <button type="button" class="searchbox__clear" id="searchClear" aria-label="清空搜索" hidden>×</button>
+          </label>
+          <div class="filter-row" id="categoryFilters" role="group" aria-label="按店铺类型筛选"></div>
+          <div class="chip-row" id="cuisineFilters" role="group" aria-label="按口味筛选"></div>
+        </div>
+        <div class="list-head">
+          <div>
+            <p class="eyebrow" id="atlasEyebrow">THE LIST · 清单</p>
+            <h2 class="section-title" id="atlasTitle">寒假要吃的 24 味</h2>
+          </div>
+          <span class="result-count" id="resultCount" aria-live="polite"></span>
+        </div>
+        <div class="card-grid" id="cardGrid"></div>
+        <div class="empty-state" id="atlasEmpty" hidden>
+          <div class="empty-state__bowl" aria-hidden="true">
+            <svg viewBox="0 0 120 100"><path d="M20 46h80c0 26-15 42-40 42S20 72 20 46Z" fill="#f4d8c3" stroke="#1f2620" stroke-width="3"/><path d="M14 46h92" stroke="#1f2620" stroke-width="4" stroke-linecap="round"/><path d="M44 34c-6-8 4-12 0-20M62 34c-6-8 4-12 0-20M80 34c-6-8 4-12 0-20" fill="none" stroke="#c6402e" stroke-width="3" stroke-linecap="round"/><path d="M40 66h40" stroke="#c6402e" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+          <h3>这碗里暂时没有</h3>
+          <p>换个关键词，或者把筛选清空再看看。</p>
+          <button class="btn btn--ghost btn--sm" type="button" id="resetFilters">清空筛选</button>
+        </div>
+        <footer class="app-foot">
+          <p>“回家吃饭”是寒假里最要紧的正经事。</p>
+          <p class="app-foot__tiny">信息整理自公开平台，营业与出摊以现场为准 · 个人打卡使用</p>
+          <p class="app-foot__tiny app-foot__host">本站由<a href="https://www.maoziyun.com" target="_blank" rel="noopener">帽子云</a>提供加速和托管服务</p>
+        </footer>
+      </section>
+
+      <!-- 觅食地图 -->
+      <section class="view" id="view-map" data-view="map" aria-label="觅食地图" hidden>
+        <div id="mapContent"></div>
+      </section>
+
+      <!-- 护照 -->
+      <section class="view" id="view-passport" data-view="passport" aria-label="打卡护照" hidden>
+        <div id="passportContent"></div>
+      </section>
+
+      <!-- 手记 -->
+      <section class="view" id="view-journal" data-view="journal" aria-label="打卡手记" hidden>
+        <div id="journalContent"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="主导航">
+      <button class="tab is-active" type="button" data-tab="atlas" aria-current="page">
+        <span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>
+        <span class="tab__label">图鉴</span>
+      </button>
+      <button class="tab" type="button" data-tab="map">
+        <span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11.2A7 7 0 0 0 5 9.8C5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.6" r="2.4"/></svg></span>
+        <span class="tab__label">觅食</span>
+      </button>
+      <button class="tab" type="button" data-tab="passport">
+        <span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h11a2 2 0 0 1 2 2v15H8a2 2 0 0 1-2-2v-15Z"/><path d="M6 17.2c0-1 .8-1.7 1.8-1.7H19"/><circle cx="12.2" cy="9.4" r="2.6"/><path d="M9.8 14.4h4.8"/></svg></span>
+        <span class="tab__label">护照</span>
+        <span class="tab__badge" id="tabPassportDot" hidden></span>
+      </button>
+      <button class="tab" type="button" data-tab="journal">
+        <span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h11a2.5 2.5 0 0 1 2.5 2.5v13H7.5A2.5 2.5 0 0 1 5 17.5v-13Z"/><path d="M8.8 8.5h6.4M8.8 12h6.4M8.8 15.5h3.6"/></svg></span>
+        <span class="tab__label">手记</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 详情页（底部抽屉） -->
+  <div class="sheet-layer" id="detailLayer" hidden>
+    <div class="sheet-layer__backdrop" data-close="detail"></div>
+    <article class="detail-sheet" id="detailSheet" role="dialog" aria-modal="true" aria-label="美食详情" tabindex="-1"></article>
+  </div>
+
+  <!-- 打卡弹窗 -->
+  <div class="modal-layer" id="checkinModal" hidden>
+    <div class="modal-layer__backdrop" data-close="checkin"></div>
+    <section class="modal-card checkin-card" role="dialog" aria-modal="true" aria-labelledby="checkinTitle" tabindex="-1">
+      <div class="modal-card__grip" aria-hidden="true"></div>
+      <div id="checkinBody"></div>
+    </section>
+  </div>
+
+  <!-- 今天吃什么 -->
+  <div class="modal-layer" id="randomModal" hidden>
+    <div class="modal-layer__backdrop" data-close="random"></div>
+    <section class="modal-card random-card" role="dialog" aria-modal="true" aria-labelledby="randomTitle" tabindex="-1">
+      <button class="icon-btn modal-close" type="button" data-close="random" aria-label="关闭">×</button>
+      <p class="eyebrow">WHAT TO EAT TODAY</p>
+      <h2 class="modal-title" id="randomTitle">今天吃什么？</h2>
+      <div id="randomBody"></div>
+    </section>
+  </div>
+
+  <!-- 设置 / 关于 -->
+  <div class="sheet-layer" id="infoLayer" hidden>
+    <div class="sheet-layer__backdrop" data-close="info"></div>
+    <section class="info-sheet" role="dialog" aria-modal="true" aria-label="关于与数据" tabindex="-1">
+      <div class="info-sheet__head">
+        <div>
+          <p class="eyebrow">ABOUT THIS PASSPORT</p>
+          <h2 class="section-title">关于这份图鉴</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="info" aria-label="关闭">×</button>
+      </div>
+      <div id="infoBody" class="info-sheet__body"></div>
+    </section>
+  </div>
+
+  <!-- 全部吃遍庆祝 -->
+  <div class="modal-layer" id="completeModal" hidden>
+    <div class="modal-layer__backdrop" data-close="complete"></div>
+    <section class="modal-card complete-card" role="dialog" aria-modal="true" aria-labelledby="completeTitle" tabindex="-1">
+      <div id="completeBody"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <canvas id="posterCanvas" width="1080" height="1440" hidden></canvas>
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" type="button" aria-label="关闭大图">×</button>
+    <img id="lightboxImg" alt="">
+    <p id="lightboxCap"></p>
+  </div>
+
+  <noscript><div class="noscript">这份打卡图鉴需要开启 JavaScript 才能使用。</div></noscript>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

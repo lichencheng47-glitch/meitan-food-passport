@@ -1,0 +1,32 @@
+{
+  "name": "湄潭 · 廿四味 — 寒假回家吃饭图鉴",
+  "short_name": "湄潭廿四味",
+  "description": "回湄潭过寒假，把想念的 24 种味道一家家吃过去。带门头、地址、觅食地图与盖章护照的私人打卡图鉴。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4eddf",
+  "theme_color": "#214a3a",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
